@@ -1,0 +1,12 @@
+{
+  "name": "side-quest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One absurd side quest a day, the same for the whole group, proved with a photo.",
+  "homepage": "https://muhammed-a-coder.github.io/SideQuest/",
+  "license": "MIT",
+  "author": "Muhammed Azzouz Ali (https://github.com/muhammed-a-coder)",
+  "scripts": {
+    "test": "node --test test/logic.test.js"
+  }
+}

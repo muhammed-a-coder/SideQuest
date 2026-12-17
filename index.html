@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Side Quest: one absurd mission a day, proved with a photo</title>
+    <meta
+      name="description"
+      content="A random daily side quest for a group of friends. The same mission for everyone, proved with a photo, kept on your own device."
+    />
+    <meta name="theme-color" content="#fdfaf3" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffd23f'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' font-family='Helvetica,Arial'%3E%3F%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="head">
+        <h1 class="mark">SIDE QUEST<span>.</span></h1>
+        <p class="tagline">One absurd mission a day, the same one for the whole group. Prove it with a photo.</p>
+      </header>
+
+      <main>
+        <section id="today-view" hidden>
+          <p class="line" id="today-date"></p>
+          <div class="quest-card" id="quest-card"></div>
+          <p class="streak" id="streak"></p>
+          <div id="proof-area"></div>
+        </section>
+
+        <section id="wall-view" hidden>
+          <p class="line" id="wall-line"></p>
+          <div class="wall" id="wall-grid"></div>
+          <div class="actions">
+            <button class="btn ghost" data-act="import">Merge a friend's wall</button>
+            <button class="btn ghost" data-act="export">Export mine</button>
+          </div>
+          <p class="fine">Merging adds their proofs to yours. Nothing is overwritten and your name stays as it is.</p>
+        </section>
+
+        <section id="me-view" hidden>
+          <label class="field"><span>Your name</span><input id="you" maxlength="24" autocomplete="off" /></label>
+          <label class="field"><span>Group</span><input id="group" maxlength="24" autocomplete="off" /></label>
+          <p class="note" id="storage-line"></p>
+          <div class="actions">
+            <button class="btn ghost" data-act="export">Export the wall</button>
+            <button class="btn ghost" data-act="import">Merge a wall</button>
+            <button class="btn ghost danger" data-act="reset">Delete everything</button>
+          </div>
+          <p class="note">
+            The quest is worked out from today's date, so everyone who opens the app on the same day gets the same
+            mission without a server or an account. Photos are shrunk on this device and stored in this browser only:
+            nothing is uploaded, and clearing site data deletes them.
+          </p>
+        </section>
+      </main>
+
+      <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    </div>
+
+    <input id="photo-input" type="file" accept="image/*" hidden />
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-card" id="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="src/logic.js"></script>
+    <script src="src/store.js"></script>
+    <script src="src/photo.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
